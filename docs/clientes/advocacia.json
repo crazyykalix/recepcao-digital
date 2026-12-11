@@ -1,0 +1,238 @@
+{
+  "id": "advocacia",
+  "nicho": "Escritório de advocacia",
+  "fuso": "-03:00",
+  "empresa": {
+    "nome": "Lacerda & Ribeiro Advocacia",
+    "atendente": "Rafael",
+    "endereco": "Av. Exemplo, 1000, sala 804, Centro, Belo Horizonte (MG)",
+    "aviso": "Escritório fictício, criado para demonstração."
+  },
+  "marca": {
+    "corPrimaria": "#2B2A33",
+    "corDestaque": "#B08D57",
+    "fundo": "#F4F1EA",
+    "tituloFormulario": "Agende uma conversa inicial",
+    "subtituloFormulario": "Conte em poucas linhas o que aconteceu. Um advogado responde e marca a reunião."
+  },
+  "links": {
+    "agenda": "https://exemplo.com/agendar",
+    "avaliacao": "https://g.page/r/exemplo/review",
+    "mapa": "https://maps.google.com/?q=Centro+Belo+Horizonte"
+  },
+  "servicos": [
+    {
+      "id": "trabalhista",
+      "nome": "Direito trabalhista",
+      "duracaoMin": 45,
+      "peso": 25
+    },
+    {
+      "id": "familia",
+      "nome": "Família e sucessões",
+      "duracaoMin": 60,
+      "peso": 25
+    },
+    {
+      "id": "consumidor",
+      "nome": "Direito do consumidor",
+      "duracaoMin": 30,
+      "peso": 15
+    },
+    {
+      "id": "previdenciario",
+      "nome": "Previdenciário (INSS)",
+      "duracaoMin": 45,
+      "peso": 20
+    },
+    {
+      "id": "empresarial",
+      "nome": "Consultoria para empresas",
+      "duracaoMin": 60,
+      "peso": 35
+    }
+  ],
+  "formulario": {
+    "urgencia": [
+      {
+        "id": "prazo",
+        "nome": "Tenho prazo correndo"
+      },
+      {
+        "id": "semana",
+        "nome": "Preciso de orientação esta semana"
+      },
+      {
+        "id": "planejando",
+        "nome": "Estou me planejando"
+      },
+      {
+        "id": "duvida",
+        "nome": "Só uma dúvida"
+      }
+    ],
+    "preferencia": [
+      {
+        "id": "manha",
+        "nome": "Manhã"
+      },
+      {
+        "id": "tarde",
+        "nome": "Tarde"
+      }
+    ]
+  },
+  "qualificacao": {
+    "faixas": {
+      "quente": 60,
+      "morno": 30
+    },
+    "regras": [
+      {
+        "campo": "urgencia",
+        "igual": "prazo",
+        "pontos": 40,
+        "motivo": "Prazo correndo"
+      },
+      {
+        "campo": "urgencia",
+        "igual": "semana",
+        "pontos": 20,
+        "motivo": "Quer orientação esta semana"
+      },
+      {
+        "campo": "urgencia",
+        "igual": "duvida",
+        "pontos": -10,
+        "motivo": "Só uma dúvida"
+      },
+      {
+        "campo": "mensagem",
+        "contem": [
+          "demiti",
+          "demissão",
+          "citação",
+          "intimação",
+          "audiência",
+          "notificação"
+        ],
+        "pontos": 15,
+        "motivo": "Fato concreto na mensagem"
+      },
+      {
+        "campo": "mensagem",
+        "contem": [
+          "empresa",
+          "cnpj",
+          "sócio",
+          "contrato"
+        ],
+        "pontos": 10,
+        "motivo": "Demanda empresarial"
+      },
+      {
+        "campo": "email",
+        "existe": true,
+        "pontos": 5,
+        "motivo": "Deixou e-mail"
+      }
+    ]
+  },
+  "agenda": {
+    "expediente": {
+      "seg": "09:00-12:00, 14:00-18:00",
+      "ter": "09:00-12:00, 14:00-18:00",
+      "qua": "09:00-12:00, 14:00-18:00",
+      "qui": "09:00-12:00, 14:00-18:00",
+      "sex": "09:00-12:00, 14:00-17:00"
+    },
+    "intervaloMin": 60,
+    "capacidade": 1,
+    "antecedenciaHoras": 4,
+    "diasAFrente": 15,
+    "bloqueios": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
+  },
+  "janelaEnvio": {
+    "horario": "08:30-19:00",
+    "dias": [
+      "seg",
+      "ter",
+      "qua",
+      "qui",
+      "sex"
+    ]
+  },
+  "sequencias": {
+    "novo_lead": [
+      {
+        "quando": "+0m",
+        "mensagem": "boas_vindas"
+      },
+      {
+        "quando": "+1d",
+        "mensagem": "lembrete_agendar",
+        "se": "sem_agendamento"
+      },
+      {
+        "quando": "+4d",
+        "mensagem": "ultima_tentativa",
+        "se": "sem_agendamento"
+      }
+    ],
+    "lead_quente": [
+      {
+        "quando": "+0m",
+        "mensagem": "alerta_equipe",
+        "para": "equipe"
+      }
+    ],
+    "agendamento": [
+      {
+        "quando": "imediato",
+        "mensagem": "confirmacao"
+      },
+      {
+        "quando": "-24h",
+        "mensagem": "lembrete_24h",
+        "se": "agendamento_ativo"
+      },
+      {
+        "quando": "+2h",
+        "mensagem": "pos_atendimento",
+        "se": "compareceu"
+      }
+    ],
+    "cancelamento": [
+      {
+        "quando": "+5m",
+        "mensagem": "remarcar"
+      }
+    ],
+    "falta": [
+      {
+        "quando": "+1h",
+        "mensagem": "falta"
+      }
+    ]
+  },
+  "mensagens": {
+    "boas_vindas": "Olá, {{primeiro_nome}}. Aqui é o {{atendente}}, do escritório {{empresa}}. Recebemos seu relato sobre {{servico}}.\n\nPara a conversa inicial, temos:\n{{horarios_sugeridos}}\n\nQual prefere?",
+    "lembrete_agendar": "{{primeiro_nome}}, conseguiu ver os horários? Para não perder nenhum prazo, vale conversarmos logo. Ainda temos:\n{{horarios_sugeridos}}",
+    "ultima_tentativa": "{{primeiro_nome}}, vou encerrar seu pedido por aqui, mas pode retomar quando quiser respondendo esta mensagem. Para não receber mais contatos, responda SAIR.",
+    "alerta_equipe": "⚖️ Lead prioritário ({{pontos}} pts): {{nome}}, {{telefone_lead}}\nÁrea: {{servico}}\nPor quê: {{motivos}}\nRelato: {{mensagem_lead}}",
+    "confirmacao": "Confirmado, {{primeiro_nome}}: conversa sobre {{servico}} em {{data_hora}}.\n📍 {{endereco}}\n\nSe tiver documentos (contrato, notificação, holerite), traga ou envie por aqui.",
+    "lembrete_24h": "Olá, {{primeiro_nome}}. Lembrando da nossa reunião: {{data_hora}}. Podemos confirmar?",
+    "pos_atendimento": "{{primeiro_nome}}, obrigado pela conversa de hoje. Se puder avaliar nosso atendimento, ajuda bastante: {{link_avaliacao}}",
+    "remarcar": "Sem problemas, {{primeiro_nome}}. Cancelei a reunião. Quando quiser remarcar:\n{{horarios_sugeridos}}",
+    "falta": "Olá, {{primeiro_nome}}. Não conseguimos nos falar hoje. Quer remarcar? Temos:\n{{horarios_sugeridos}}"
+  },
+  "textos": {
+    "consentimento": "Aceito ser contatado pelo escritório via WhatsApp sobre minha solicitação. Posso pedir para parar a qualquer momento."
+  },
+  "equipe": {
+    "whatsapp": "31900000002"
+  }
+}

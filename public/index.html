@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recepção Digital · captura, qualificação, agenda e follow-up</title>
+  <meta name="description" content="Automação de atendimento para clínicas, escritórios de advocacia e contabilidade: do formulário do site ao horário confirmado, com lembretes e follow-up no WhatsApp.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <svg class="marca-simbolo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F2F2E"/><polygon points="12.36,53.12 14.68,53.12 25.45,10.88 23.13,10.88" fill="#F5F3EE"/><polygon points="23.13,10.88 29.04,10.88 41.50,53.12 35.59,53.12" fill="#F5F3EE"/><polygon points="39.18,53.12 41.50,53.12 52.49,10.88 50.16,10.88" fill="#F5F3EE"/><polygon points="16.84,36.65 31.54,36.65 32.25,39.10 16.20,39.10" fill="#C8E36B"/></svg>
+      <div>
+        <strong>Recepção Digital</strong>
+        <span>por Alano Veiros · Estratégia e Soluções Digitais</span>
+      </div>
+    </div>
+    <nav class="clientes" id="clientes" aria-label="Escolha um cliente de exemplo"></nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="sobretitulo">Automação de atendimento · demonstração ao vivo</p>
+      <h1>Do formulário do site ao <em>horário confirmado</em>, sem ninguém digitar nada.</h1>
+      <p class="lead">Preencha o formulário como se fosse um paciente. Veja o lead ser qualificado, receber horários, agendar e ganhar lembretes. Avance o relógio para ver o follow-up acontecer.</p>
+    </div>
+    <ol class="etapas" aria-label="Como funciona">
+      <li><span>1</span>Captura no site</li>
+      <li><span>2</span>Qualificação por regras</li>
+      <li><span>3</span>Agenda com horários livres</li>
+      <li><span>4</span>Lembretes e follow-up</li>
+    </ol>
+  </section>
+
+  <section class="relogio" aria-label="Relógio da demonstração">
+    <div class="relogio-hora">
+      <span class="ponto-vivo" aria-hidden="true"></span>
+      <div>
+        <small>Relógio da demonstração</small>
+        <strong id="agora">--</strong>
+      </div>
+    </div>
+    <div class="relogio-proximo" id="proximo"></div>
+    <div class="relogio-botoes">
+      <button data-avancar="60">+1 hora</button>
+      <button data-avancar="1440">+1 dia</button>
+      <button data-avancar="proximo" class="destaque">Ir ao próximo envio</button>
+      <button id="reiniciar" class="discreto" title="Apaga os dados desta demonstração">Reiniciar</button>
+    </div>
+  </section>
+
+  <main class="grade">
+    <!-- 1. Site do cliente -->
+    <section class="coluna">
+      <header class="coluna-titulo"><span class="num">01</span><h2>Site do cliente</h2><button class="link" id="exemplo">Preencher com um exemplo</button></header>
+      <div class="navegador">
+        <div class="navegador-barra"><i></i><i></i><i></i><span id="dominio">clinica.exemplo</span></div>
+        <div class="site" id="site"></div>
+      </div>
+    </section>
+
+    <!-- 2. Painel -->
+    <section class="coluna">
+      <header class="coluna-titulo"><span class="num">02</span><h2>Painel da equipe</h2></header>
+      <div class="kpis" id="kpis"></div>
+      <div class="abas" role="tablist">
+        <button role="tab" data-aba="leads" aria-selected="true">Leads</button>
+        <button role="tab" data-aba="agenda">Agenda</button>
+        <button role="tab" data-aba="fila">Fila de mensagens</button>
+      </div>
+      <div class="painel-lista" id="painel"></div>
+    </section>
+
+    <!-- 3. WhatsApp -->
+    <section class="coluna">
+      <header class="coluna-titulo"><span class="num">03</span><h2>WhatsApp</h2><span class="selo">modo demonstração</span></header>
+      <div class="celular">
+        <div class="celular-topo">
+          <div class="avatar" id="chat-avatar">?</div>
+          <div><strong id="chat-nome">Nenhuma conversa</strong><small id="chat-sub">Envie o formulário para começar</small></div>
+        </div>
+        <div class="conversas" id="conversas"></div>
+        <div class="chat" id="chat"></div>
+        <p class="aviso-demo">Nada é enviado a ninguém. No modo real, as mensagens saem pela API oficial do WhatsApp, com modelos aprovados pela Meta.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto aberto de demonstração. Empresas, nomes e telefones são fictícios.</p>
+    <p><a href="https://github.com/crazyykalix/recepcao-digital">Código no GitHub</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

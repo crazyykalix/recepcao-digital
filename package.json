@@ -1,0 +1,17 @@
+{
+  "name": "recepcao-digital",
+  "version": "1.0.0",
+  "description": "Automação de atendimento para clínicas e escritórios: captura de leads no site, qualificação, agendamento e follow-up no WhatsApp. Zero dependências.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alano Veiros",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/node/iniciar.js",
+    "dev": "node --watch src/node/iniciar.js",
+    "test": "node --test tests/*.test.js",
+    "validar": "node scripts/validar-clientes.js",
+    "build:demo": "node scripts/build-demo.js"
+  },
+  "keywords": ["whatsapp", "agendamento", "leads", "crm", "automacao", "clinica", "advocacia", "contabilidade"]
+}

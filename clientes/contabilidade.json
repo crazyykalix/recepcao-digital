@@ -1,0 +1,101 @@
+{
+  "id": "contabilidade",
+  "nicho": "Escritório de contabilidade",
+  "fuso": "-03:00",
+  "empresa": {
+    "nome": "Prisma Contabilidade",
+    "atendente": "Camila",
+    "endereco": "Rua Exemplo, 45, Savassi, Belo Horizonte (MG)",
+    "aviso": "Empresa fictícia, criada para demonstração."
+  },
+  "equipe": { "whatsapp": "31900000003" },
+  "marca": {
+    "corPrimaria": "#22395B",
+    "corDestaque": "#7FB7A4",
+    "fundo": "#F3F5F4",
+    "tituloFormulario": "Fale com um contador",
+    "subtituloFormulario": "Abrir empresa, trocar de contador ou declarar o IR: marque uma conversa de 30 minutos."
+  },
+  "links": {
+    "agenda": "https://exemplo.com/agendar",
+    "avaliacao": "https://g.page/r/exemplo/review",
+    "mapa": "https://maps.google.com/?q=Savassi+Belo+Horizonte"
+  },
+  "servicos": [
+    { "id": "abertura", "nome": "Abertura de empresa", "duracaoMin": 30, "peso": 30 },
+    { "id": "troca", "nome": "Troca de contador", "duracaoMin": 30, "peso": 35 },
+    { "id": "mei", "nome": "MEI e Simples Nacional", "duracaoMin": 30, "peso": 15 },
+    { "id": "irpf", "nome": "Imposto de Renda (pessoa física)", "duracaoMin": 30, "peso": 10 }
+  ],
+  "formulario": {
+    "urgencia": [
+      { "id": "mes", "nome": "Preciso resolver este mês" },
+      { "id": "trimestre", "nome": "Nos próximos 3 meses" },
+      { "id": "pesquisando", "nome": "Estou comparando escritórios" }
+    ],
+    "preferencia": [
+      { "id": "manha", "nome": "Manhã" },
+      { "id": "tarde", "nome": "Tarde" }
+    ]
+  },
+  "qualificacao": {
+    "faixas": { "quente": 60, "morno": 30 },
+    "regras": [
+      { "campo": "urgencia", "igual": "mes", "pontos": 25, "motivo": "Quer resolver este mês" },
+      { "campo": "urgencia", "igual": "trimestre", "pontos": 10, "motivo": "Prazo de até 3 meses" },
+      { "campo": "mensagem", "contem": ["funcionário", "folha", "faturamento", "lucro presumido"], "pontos": 15, "motivo": "Empresa com operação ativa" },
+      { "campo": "mensagem", "contem": ["atrasad", "multa", "malha"], "pontos": 10, "motivo": "Pendência fiscal" },
+      { "campo": "email", "existe": true, "pontos": 5, "motivo": "Deixou e-mail" }
+    ]
+  },
+  "agenda": {
+    "expediente": {
+      "seg": "09:00-12:00, 13:00-18:00",
+      "ter": "09:00-12:00, 13:00-18:00",
+      "qua": "09:00-12:00, 13:00-18:00",
+      "qui": "09:00-12:00, 13:00-18:00",
+      "sex": "09:00-12:00, 13:00-17:00"
+    },
+    "intervaloMin": 30,
+    "capacidade": 2,
+    "antecedenciaHoras": 2,
+    "diasAFrente": 14,
+    "bloqueios": ["2026-12-25", "2027-01-01"]
+  },
+  "janelaEnvio": { "horario": "08:00-19:00", "dias": ["seg", "ter", "qua", "qui", "sex"] },
+  "sequencias": {
+    "novo_lead": [
+      { "quando": "+0m", "mensagem": "boas_vindas" },
+      { "quando": "+2d", "mensagem": "lembrete_agendar", "se": "sem_agendamento" },
+      { "quando": "+6d", "mensagem": "ultima_tentativa", "se": "sem_agendamento" }
+    ],
+    "lead_quente": [
+      { "quando": "+0m", "mensagem": "alerta_equipe", "para": "equipe" }
+    ],
+    "agendamento": [
+      { "quando": "imediato", "mensagem": "confirmacao" },
+      { "quando": "-24h", "mensagem": "lembrete_24h", "se": "agendamento_ativo" },
+      { "quando": "+1h", "mensagem": "pos_atendimento", "se": "compareceu" }
+    ],
+    "cancelamento": [
+      { "quando": "+5m", "mensagem": "remarcar" }
+    ],
+    "falta": [
+      { "quando": "+1h", "mensagem": "falta" }
+    ]
+  },
+  "mensagens": {
+    "boas_vindas": "Oi, {{primeiro_nome}}! Aqui é a {{atendente}}, da {{empresa}}. Vi que você quer ajuda com {{servico}}.\n\nConsigo uma conversa rápida nestes horários:\n{{horarios_sugeridos}}\n\nQual fica melhor?",
+    "lembrete_agendar": "{{primeiro_nome}}, ainda quer conversar sobre {{servico}}? Separei estes horários:\n{{horarios_sugeridos}}",
+    "ultima_tentativa": "{{primeiro_nome}}, vou pausar o contato por aqui. Quando quiser retomar, é só responder. Para não receber mais mensagens, responda SAIR.",
+    "alerta_equipe": "📊 Lead quente ({{pontos}} pts): {{nome}}, {{telefone_lead}}\nAssunto: {{servico}}\nPor quê: {{motivos}}\nMensagem: {{mensagem_lead}}",
+    "confirmacao": "Combinado, {{primeiro_nome}}! Conversa sobre {{servico}} em {{data_hora}}. Pode ser presencial ({{endereco}}) ou por vídeo, é só me dizer.",
+    "lembrete_24h": "Oi, {{primeiro_nome}}! Nossa conversa está marcada para {{data_hora}}. Continua de pé?",
+    "pos_atendimento": "{{primeiro_nome}}, obrigada pelo papo! Se puder avaliar a {{empresa}}, ajuda demais: {{link_avaliacao}}",
+    "remarcar": "Cancelado, {{primeiro_nome}}. Quando quiser remarcar:\n{{horarios_sugeridos}}",
+    "falta": "Oi, {{primeiro_nome}}, não conseguimos conversar hoje. Vamos remarcar?\n{{horarios_sugeridos}}"
+  },
+  "textos": {
+    "consentimento": "Aceito receber contato do escritório pelo WhatsApp sobre minha solicitação. Posso pedir para parar a qualquer momento."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "clinica-odonto",
+  "nicho": "Clínica odontológica",
+  "fuso": "-03:00",
+  "empresa": {
+    "nome": "Clínica Aurora Odontologia",
+    "atendente": "Júlia",
+    "endereco": "Rua Exemplo, 123, Batel, Curitiba (PR)",
+    "aviso": "Empresa fictícia, criada para demonstração."
+  },
+  "equipe": { "whatsapp": "41900000001" },
+  "marca": {
+    "corPrimaria": "#1F4E5F",
+    "corDestaque": "#E9B872",
+    "fundo": "#F7F4EF",
+    "tituloFormulario": "Agende sua avaliação",
+    "subtituloFormulario": "Responda em 30 segundos e escolha o melhor horário. Sem fila de espera no WhatsApp."
+  },
+  "links": {
+    "agenda": "https://exemplo.com/agendar",
+    "avaliacao": "https://g.page/r/exemplo/review",
+    "mapa": "https://maps.google.com/?q=Batel+Curitiba"
+  },
+  "servicos": [
+    { "id": "avaliacao", "nome": "Avaliação inicial", "duracaoMin": 30, "peso": 10 },
+    { "id": "limpeza", "nome": "Limpeza e prevenção", "duracaoMin": 45, "peso": 10 },
+    { "id": "clareamento", "nome": "Clareamento", "duracaoMin": 60, "peso": 25 },
+    { "id": "alinhadores", "nome": "Alinhadores invisíveis", "duracaoMin": 60, "peso": 35 },
+    { "id": "implante", "nome": "Implante dentário", "duracaoMin": 60, "peso": 40 }
+  ],
+  "formulario": {
+    "urgencia": [
+      { "id": "dor", "nome": "Estou com dor" },
+      { "id": "semana", "nome": "Quero resolver esta semana" },
+      { "id": "mes", "nome": "Nas próximas semanas" },
+      { "id": "pesquisando", "nome": "Só pesquisando" }
+    ],
+    "preferencia": [
+      { "id": "manha", "nome": "Manhã" },
+      { "id": "tarde", "nome": "Tarde" }
+    ]
+  },
+  "qualificacao": {
+    "faixas": { "quente": 60, "morno": 30 },
+    "regras": [
+      { "campo": "urgencia", "igual": "dor", "pontos": 35, "motivo": "Está com dor" },
+      { "campo": "urgencia", "igual": "semana", "pontos": 25, "motivo": "Quer resolver esta semana" },
+      { "campo": "urgencia", "igual": "mes", "pontos": 10, "motivo": "Prazo de semanas" },
+      { "campo": "urgencia", "igual": "pesquisando", "pontos": -10, "motivo": "Só pesquisando" },
+      { "campo": "email", "existe": true, "pontos": 5, "motivo": "Deixou e-mail" },
+      { "campo": "mensagem", "contem": ["orçamento", "valor", "preço", "parcel"], "pontos": 10, "motivo": "Perguntou sobre valores" },
+      { "campo": "mensagem", "contem": ["urgente", "quebrou", "inchado", "sangr"], "pontos": 15, "motivo": "Sinal de urgência na mensagem" }
+    ]
+  },
+  "agenda": {
+    "expediente": {
+      "seg": "08:00-12:00, 13:30-19:00",
+      "ter": "08:00-12:00, 13:30-19:00",
+      "qua": "08:00-12:00, 13:30-19:00",
+      "qui": "08:00-12:00, 13:30-19:00",
+      "sex": "08:00-12:00, 13:30-18:00",
+      "sab": "08:00-12:00"
+    },
+    "intervaloMin": 30,
+    "capacidade": 2,
+    "antecedenciaHoras": 3,
+    "diasAFrente": 21,
+    "bloqueios": ["2026-12-25", "2027-01-01"]
+  },
+  "janelaEnvio": { "horario": "08:00-20:00", "dias": ["seg", "ter", "qua", "qui", "sex", "sab"] },
+  "sequencias": {
+    "novo_lead": [
+      { "quando": "+0m", "mensagem": "boas_vindas" },
+      { "quando": "+1d", "mensagem": "lembrete_agendar", "se": "sem_agendamento" },
+      { "quando": "+3d", "mensagem": "ultima_tentativa", "se": "sem_agendamento" }
+    ],
+    "lead_quente": [
+      { "quando": "+0m", "mensagem": "alerta_equipe", "para": "equipe" }
+    ],
+    "agendamento": [
+      { "quando": "imediato", "mensagem": "confirmacao" },
+      { "quando": "-24h", "mensagem": "lembrete_24h", "se": "agendamento_ativo" },
+      { "quando": "-2h", "mensagem": "lembrete_2h", "se": "agendamento_ativo" },
+      { "quando": "+4h", "mensagem": "pos_atendimento", "se": "compareceu" }
+    ],
+    "cancelamento": [
+      { "quando": "+5m", "mensagem": "remarcar" }
+    ],
+    "falta": [
+      { "quando": "+1h", "mensagem": "falta" }
+    ]
+  },
+  "mensagens": {
+    "boas_vindas": "Oi, {{primeiro_nome}}! Aqui é a {{atendente}}, da {{empresa}}. Recebi seu pedido sobre {{servico}}.\n\nTenho estes horários livres:\n{{horarios_sugeridos}}\n\nAlgum fica bom pra você?",
+    "lembrete_agendar": "Oi, {{primeiro_nome}}, tudo bem? Passando pra ver se ainda quer marcar o horário pra {{servico}}. Ainda tenho:\n{{horarios_sugeridos}}",
+    "ultima_tentativa": "{{primeiro_nome}}, não quero te encher de mensagem 🙂 Vou deixar seu pedido em aberto. Quando quiser marcar, é só responder aqui. Se preferir não receber mais, responda SAIR.",
+    "alerta_equipe": "🔥 Lead quente ({{pontos}} pts): {{nome}}, {{telefone_lead}}\nServiço: {{servico}}\nPor quê: {{motivos}}\nMensagem: {{mensagem_lead}}",
+    "confirmacao": "Pronto, {{primeiro_nome}}! Ficou marcado: {{servico}}, {{data_hora}}.\n📍 {{endereco}}\n{{link_mapa}}\n\nSe precisar remarcar, é só me avisar por aqui.",
+    "lembrete_24h": "Oi, {{primeiro_nome}}! Passando pra lembrar do seu horário aqui na {{empresa}}: {{data_hora}}. Confirma pra mim?",
+    "lembrete_2h": "{{primeiro_nome}}, te esperamos às {{hora}} 😊 {{link_mapa}}",
+    "pos_atendimento": "Oi, {{primeiro_nome}}! Obrigada pela visita hoje. Se puder deixar sua opinião, ajuda muito a clínica: {{link_avaliacao}}",
+    "remarcar": "Tudo certo, {{primeiro_nome}}, cancelei seu horário. Quando quiser remarcar, tenho:\n{{horarios_sugeridos}}",
+    "falta": "Oi, {{primeiro_nome}}, sentimos sua falta hoje. Aconteceu alguma coisa? Posso remarcar pra você:\n{{horarios_sugeridos}}"
+  },
+  "textos": {
+    "consentimento": "Aceito receber contato da clínica pelo WhatsApp sobre meu atendimento. Posso pedir para parar a qualquer momento."
+  }
+}
