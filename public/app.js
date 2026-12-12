@@ -95,12 +95,12 @@ function renderSite() {
         </div>
         <div class="campo"><label for="f-servico">Como podemos ajudar?</label>
           <select id="f-servico" name="servico">${c.servicos.map((sv) => `<option value="${sv.id}">${esc(sv.nome)}</option>`).join('')}</select></div>
-        <div class="campo"><label>Para quando?</label>${chips('urgencia', c.formulario?.urgencia || [])}</div>
-        <div class="campo"><label>Melhor período</label>${chips('preferencia', c.formulario?.preferencia || [])}</div>
-        <div class="campo"><label for="f-msg">Quer contar mais? <span style="font-weight:400">(opcional)</span></label><textarea id="f-msg" name="mensagem" rows="2"></textarea></div>
-        <div class="campo"><label for="f-email">E-mail <span style="font-weight:400">(opcional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <fieldset class="campo"><legend>Para quando?</legend>${chips('urgencia', c.formulario?.urgencia || [])}</fieldset>
+        <fieldset class="campo"><legend>Melhor período</legend>${chips('preferencia', c.formulario?.preferencia || [])}</fieldset>
+        <div class="campo"><label for="f-msg">Quer contar mais? <span class="opcional">(opcional)</span></label><textarea id="f-msg" name="mensagem" rows="2"></textarea></div>
+        <div class="campo"><label for="f-email">E-mail <span class="opcional">(opcional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
         <label class="consentimento"><input type="checkbox" name="consentimento" ${s.campo === 'consentimento' ? 'autofocus' : ''}> ${esc(c.textos?.consentimento || 'Aceito ser contatado pelo WhatsApp.')}</label>
-        <p class="erro-msg">${esc(s.erro || '')}</p>
+        <p class="erro-msg" role="alert">${esc(s.erro || '')}</p>
         <button class="botao" type="submit">Ver horários disponíveis →</button>
       </form>`;
     $('#form').addEventListener('submit', enviarForm);
@@ -116,8 +116,8 @@ function renderSite() {
           <span>${esc(formatarData(h.inicio, fuso()))}<br><small>${esc(nomeServico(estado.site.servico))}</small></span><b>${formatarHora(h.inicio, fuso())}</b>
         </button>`).join('') || '<div class="vazio">Sem horários livres nos próximos dias.</div>'}
       </div>
-      <p class="erro-msg">${esc(s.erro || '')}</p>
-      <button class="link" id="mais">Ver outros horários</button>`;
+      <p class="erro-msg" role="alert">${esc(s.erro || '')}</p>
+      <div class="slots-rodape"><button class="link" id="mais">Ver outros horários</button><a class="link so-estreito" href="#whatsapp">Ver a mensagem no WhatsApp ↓</a></div>`;
     $('#site').querySelectorAll('.slot').forEach((b) => b.addEventListener('click', () => escolherHorario(b.dataset.inicio)));
     $('#mais').addEventListener('click', async () => {
       s.sugestoes = await estado.api.horarios(estado.cliente, s.servico, s.preferencia);
@@ -233,7 +233,7 @@ function renderKpis() {
     ['quentes', 'Quentes', k.quentes],
     ['agendados', 'Agendados', k.agendados],
     ['conversao', 'Conversão', k.conversao, '%'],
-    ['min', 'Min. poupados', k.minutosEconomizados, '', 'acento'],
+    ['min', 'Minutos poupados da recepção', k.minutosEconomizados, '', 'acento'],
   ];
   if (!$('#kpis').children.length) {
     $('#kpis').innerHTML = itens.map(([id, rot, , , cls]) => `<div class="kpi ${cls || ''}"><small>${rot}</small><strong data-kpi="${id}">0</strong></div>`).join('');
@@ -354,7 +354,7 @@ function ligarEventos() {
     await estado.api.avancar(estado.cliente, v === 'proximo' ? 'proximo' : Number(v));
     await atualizarPainel();
     const novas = estado.painel.kpis.enviadas - antes;
-    toast(novas > 0 ? `Relógio avançou. <b>${novas} mensagem${novas > 1 ? 's' : ''}</b> saíram da fila.` : 'Relógio avançou. Nada venceu neste intervalo.');
+    toast(novas > 0 ? `Relógio avançou. <b>${novas} mensagem${novas > 1 ? 's' : ''}</b> ${novas > 1 ? 'saíram' : 'saiu'} da fila.` : 'Relógio avançou. Nada venceu neste intervalo.');
   }));
   $('#reiniciar').addEventListener('click', async () => {
     await estado.api.reiniciar(estado.cliente);

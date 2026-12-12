@@ -25,15 +25,15 @@
 
   <section class="hero">
     <div class="hero-texto">
-      <p class="sobretitulo">Automação de atendimento · demonstração ao vivo</p>
-      <h1>Do formulário do site ao <em>horário confirmado</em>, sem ninguém digitar nada.</h1>
-      <p class="lead">Preencha o formulário como se fosse um paciente. Veja o lead ser qualificado, receber horários, agendar e ganhar lembretes. Avance o relógio para ver o follow-up acontecer.</p>
+      <h1>Do formulário ao horário confirmado.</h1>
+      <p class="lead">Demonstração ao vivo da automação de atendimento. Preencha o formulário como um paciente e veja o lead ser qualificado, receber horários e agendar sem ninguém da equipe digitar nada. Depois avance o relógio e veja o follow-up sair.</p>
+      <a class="botao-hero" href="#demo">Começar pelo formulário</a>
     </div>
-    <ol class="etapas" aria-label="Como funciona">
-      <li><span>1</span>Captura no site</li>
-      <li><span>2</span>Qualificação por regras</li>
-      <li><span>3</span>Agenda com horários livres</li>
-      <li><span>4</span>Lembretes e follow-up</li>
+    <ol class="etapas" aria-label="O que acontece, em ordem">
+      <li><span>1</span><div><b>Captura no site</b><small>Formulário com consentimento LGPD</small></div></li>
+      <li><span>2</span><div><b>Qualificação por regras</b><small>Nota de 0 a 100 com o motivo de cada ponto</small></div></li>
+      <li><span>3</span><div><b>Agenda com horários livres</b><small>Três opções na hora, convite .ics</small></div></li>
+      <li><span>4</span><div><b>Lembretes e follow-up</b><small>Só no horário comercial, cancelados se ele agendar</small></div></li>
     </ol>
   </section>
 
@@ -54,10 +54,10 @@
     </div>
   </section>
 
-  <main class="grade">
+  <main class="grade" id="demo">
     <!-- 1. Site do cliente -->
     <section class="coluna">
-      <header class="coluna-titulo"><span class="num">01</span><h2>Site do cliente</h2><button class="link" id="exemplo">Preencher com um exemplo</button></header>
+      <header class="coluna-titulo"><h2>Site do cliente</h2><button class="link" id="exemplo">Preencher com um exemplo</button></header>
       <div class="navegador">
         <div class="navegador-barra"><i></i><i></i><i></i><span id="dominio">clinica.exemplo</span></div>
         <div class="site" id="site"></div>
@@ -66,7 +66,7 @@
 
     <!-- 2. Painel -->
     <section class="coluna">
-      <header class="coluna-titulo"><span class="num">02</span><h2>Painel da equipe</h2></header>
+      <header class="coluna-titulo"><h2>Painel da equipe</h2></header>
       <div class="kpis" id="kpis"></div>
       <div class="abas" role="tablist">
         <button role="tab" data-aba="leads" aria-selected="true">Leads</button>
@@ -77,8 +77,8 @@
     </section>
 
     <!-- 3. WhatsApp -->
-    <section class="coluna">
-      <header class="coluna-titulo"><span class="num">03</span><h2>WhatsApp</h2><span class="selo">modo demonstração</span></header>
+    <section class="coluna" id="whatsapp">
+      <header class="coluna-titulo"><h2>WhatsApp</h2><span class="selo">Modo demonstração</span></header>
       <div class="celular">
         <div class="celular-topo">
           <div class="avatar" id="chat-avatar">?</div>
