@@ -65,7 +65,7 @@
   "janelaEnvio": { "horario": "08:00-19:00", "dias": ["seg", "ter", "qua", "qui", "sex"] },
   "sequencias": {
     "novo_lead": [
-      { "quando": "+0m", "mensagem": "boas_vindas" },
+      { "quando": "+0m", "mensagem": "boas_vindas", "foraDaJanela": true },
       { "quando": "+2d", "mensagem": "lembrete_agendar", "se": "sem_agendamento" },
       { "quando": "+6d", "mensagem": "ultima_tentativa", "se": "sem_agendamento" }
     ],
@@ -73,7 +73,7 @@
       { "quando": "+0m", "mensagem": "alerta_equipe", "para": "equipe" }
     ],
     "agendamento": [
-      { "quando": "imediato", "mensagem": "confirmacao" },
+      { "quando": "imediato", "mensagem": "confirmacao", "foraDaJanela": true },
       { "quando": "-24h", "mensagem": "lembrete_24h", "se": "agendamento_ativo" },
       { "quando": "+1h", "mensagem": "pos_atendimento", "se": "compareceu" }
     ],

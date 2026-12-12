@@ -45,7 +45,9 @@ export function planejarSequencia({ nome, config, agora, referencia, base }) {
     }
 
     const antesDoAtendimento = referencia && passo.quando.startsWith('-');
-    if (!paraEquipe && janela) {
+    // Resposta a algo que a pessoa acabou de fazer (enviou o formulário, agendou) sai na hora,
+    // mesmo à noite: foi ela quem puxou a conversa. Use "foraDaJanela": true no passo.
+    if (!paraEquipe && janela && !passo.foraDaJanela) {
       // Lembrete antes do atendimento nunca atrasa: se cair fora da janela, adianta.
       quando = antesDoAtendimento ? recuarParaJanela(quando, janela, fuso) : ajustarParaJanela(quando, janela, fuso);
     }

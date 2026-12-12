@@ -43,7 +43,7 @@ equipe só com o que precisa de gente: o lead quente, a negociação, o atendime
 - **Qualificação**: regras declarativas no JSON do cliente (serviço, urgência, palavras-chave, e-mail). Cada ponto vem com o motivo, para a equipe confiar no número. Lead quente gera alerta imediato para a equipe.
 - **Agenda**: expediente com pausas, duração por serviço, capacidade (ex.: 2 cadeiras), antecedência mínima, feriados bloqueados e sugestão de horários espalhados por dias, respeitando a preferência manhã/tarde. Gera convite `.ics`.
 - **Sequências**: boas-vindas, follow-up, alerta da equipe, confirmação, lembretes, pós-atendimento, remarcação e resgate de falta. Cada passo tem condição (`sem_agendamento`, `agendamento_ativo`, `compareceu`) checada **na hora do envio**, não na hora do agendamento.
-- **Janela de envio**: nada sai às 23h ou no domingo. Follow-up é empurrado para a próxima abertura; lembrete antes do atendimento é adiantado, nunca atrasado.
+- **Janela de envio**: follow-up e lembretes não saem às 23h nem no domingo. Follow-up é empurrado para a próxima abertura; lembrete antes do atendimento é adiantado, nunca atrasado. A resposta a quem acabou de preencher o formulário ou agendar sai na hora (`"foraDaJanela": true`).
 - **Descadastro**: o contato responde `SAIR` e todas as mensagens pendentes dele são canceladas.
 - **Painel**: leads pontuados, agenda com "compareceu / faltou / cancelar", fila de mensagens com a condição de cada uma e estimativa de minutos poupados da recepção.
 - **IA opcional**: com uma chave gratuita do Gemini, cada lead ganha um resumo de uma linha para a equipe. Sem chave, tudo funciona só com regras. Telefone e e-mail nunca vão para a IA.
@@ -80,7 +80,7 @@ Precisa só do Node.js 20 ou mais novo. **Zero dependências** para instalar.
 git clone https://github.com/crazyykalix/recepcao-digital.git
 cd recepcao-digital
 npm start            # http://localhost:3000
-npm test             # 29 testes
+npm test             # 30 testes
 ```
 
 Na tela, clique em **Preencher com um exemplo**, envie, escolha um horário e use o
@@ -205,7 +205,7 @@ src/node/      servidor HTTP, arquivo JSON, WhatsApp Cloud API, Gemini
 public/        tela de demonstração, painel e widget
 clientes/      um JSON por cliente
 docs/          versão estática para o GitHub Pages (npm run build:demo)
-tests/         29 testes com node:test
+tests/         30 testes com node:test
 ```
 
 Para trocar o armazenamento (SQLite, Postgres, Google Sheets), implemente três métodos:

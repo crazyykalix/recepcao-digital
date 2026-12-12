@@ -169,7 +169,8 @@
     "novo_lead": [
       {
         "quando": "+0m",
-        "mensagem": "boas_vindas"
+        "mensagem": "boas_vindas",
+        "foraDaJanela": true
       },
       {
         "quando": "+1d",
@@ -192,7 +193,8 @@
     "agendamento": [
       {
         "quando": "imediato",
-        "mensagem": "confirmacao"
+        "mensagem": "confirmacao",
+        "foraDaJanela": true
       },
       {
         "quando": "-24h",

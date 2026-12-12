@@ -145,3 +145,12 @@ test('painel consolida números', async () => {
   assert.equal(p.kpis.conversao, 50);
   assert.ok(p.kpis.minutosEconomizados > 0);
 });
+
+test('lead às 22h: boas-vindas sai na hora, follow-up respeita o horário comercial', async () => {
+  const { motor } = montar({ inicio: '2026-12-11T01:00:00Z' }); // quinta 22h
+  const { lead } = await motor.novoLead(leadBase());
+  const msgs = await doLead(motor, lead.id);
+  assert.equal(msgs.find((m) => m.mensagem === 'boas_vindas').status, 'simulada');
+  const lembrete = msgs.find((m) => m.mensagem === 'lembrete_agendar');
+  assert.equal(lembrete.programadaPara, '2026-12-11T11:00:00.000Z'.replace('11T11', '12T11')); // sexta 22h -> sábado 8h
+});

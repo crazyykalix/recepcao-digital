@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recepção Digital · Case · Alano Veiros</title>
+<meta name="description" content="Case: automação que leva o lead do site ao horário confirmado, com lembretes e follow-up no WhatsApp oficial. Projeto autoral de Alano Veiros.">
+<meta property="og:title" content="Recepção Digital · Case · Alano Veiros">
+<meta property="og:description" content="Do formulário do site ao horário confirmado, sem ninguém digitar nada.">
+<meta property="og:image" content="img/demo-desktop.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0F2F2E;--p2:#173F3D;--m:#F5F3EE;--pe:#CFC8BA;--l:#C8E36B;--mu:#5E7F1A;--t2:#4A5D5B;--t3:#7D8B89;--li:rgba(15,47,46,.12);--serif:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--m);color:var(--p);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+
+/* topo */
+.topo{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.topo.solido{background:rgba(15,47,46,.86);backdrop-filter:blur(12px);border-color:rgba(245,243,238,.08)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.topo img{height:34px;width:auto}
+.topo nav{display:flex;gap:28px;font-size:14px;color:rgba(245,243,238,.75)}
+.topo nav a{text-decoration:none;transition:color .2s}.topo nav a:hover{color:var(--l)}
+
+/* hero */
+.hero{background:var(--p);color:var(--m);padding:150px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-420px;border-radius:50%;background:radial-gradient(circle,rgba(200,227,107,.18),transparent 62%);animation:flutuar 14s ease-in-out infinite alternate}
+.ziguezague{position:absolute;inset:auto 0 0;height:180px;opacity:.06;background:repeating-linear-gradient(135deg,var(--l) 0 2px,transparent 2px 22px)}
+.rotulo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--l);font-weight:600;margin:0 0 20px;display:flex;align-items:center;gap:10px}
+.rotulo::before{content:"";width:28px;height:1px;background:currentColor}
+.hero h1{font:400 clamp(48px,8vw,112px)/.95 var(--serif);letter-spacing:-.02em;margin:0;max-width:11ch}
+.hero h1 em{color:var(--l)}
+.hero .sub{max-width:54ch;font-size:clamp(17px,1.6vw,20px);color:rgba(245,243,238,.8);margin:28px 0 0}
+.ficha{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:56px 0 0;border-top:1px solid rgba(245,243,238,.14)}
+.ficha div{padding:18px 20px 22px 0}
+.ficha small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,243,238,.5);margin-bottom:4px}
+.ficha span{font-size:15px}
+.palco{position:relative;margin-top:64px;padding-bottom:0}
+.janela{border-radius:16px 16px 0 0;overflow:hidden;background:#EFEDE7;box-shadow:0 -30px 80px -30px rgba(0,0,0,.6);transform:perspective(1600px) rotateX(8deg) translateY(40px);transform-origin:bottom center;transition:transform 1.2s var(--ease)}
+.janela.dentro{transform:none}
+.janela-barra{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--li)}
+.janela-barra i{width:11px;height:11px;border-radius:50%;background:var(--pe)}
+.janela-barra span{margin-left:12px;font-size:12px;color:var(--t3);background:#fff;padding:4px 14px;border-radius:6px;flex:1;max-width:420px}
+.janela video{width:100%;aspect-ratio:1440/900;object-fit:cover;background:var(--m)}
+
+/* seções */
+section{padding:clamp(80px,12vw,140px) 0}
+.sec-cabeca{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:56px}
+.sec-num{font:400 15px var(--sans);color:var(--mu);letter-spacing:.1em;padding-top:12px;border-top:1px solid var(--p);height:max-content}
+.sec-cabeca h2{font:400 clamp(36px,5vw,64px)/1.02 var(--serif);margin:0;letter-spacing:-.01em;max-width:18ch}
+.sec-cabeca h2 em{font-style:italic;background:linear-gradient(transparent 64%,rgba(200,227,107,.8) 64%)}
+.sec-cabeca p{color:var(--t2);max-width:60ch;margin:18px 0 0;font-size:18px}
+.corpo{margin-left:240px}
+
+/* problema */
+.dores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dor{background:#fff;border:1px solid var(--li);border-radius:20px;padding:28px}
+.dor b{display:block;font:400 30px/1.1 var(--serif);margin-bottom:10px}
+.dor p{margin:0;color:var(--t2);font-size:15.5px}
+.dor .marcador{width:36px;height:36px;border-radius:10px;background:rgba(15,47,46,.06);display:grid;place-items:center;margin-bottom:20px}
+.dor .marcador svg{width:18px;height:18px;stroke:var(--p);fill:none;stroke-width:1.8}
+
+/* solução */
+.solucao{background:var(--p);color:var(--m)}
+.solucao .sec-num{color:var(--l);border-color:var(--l)}
+.solucao .sec-cabeca p{color:rgba(245,243,238,.75)}
+.solucao .sec-cabeca h2 em{background:none;color:var(--l)}
+.fluxo{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-bottom:72px}
+.fluxo::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:rgba(245,243,238,.18)}
+.fluxo::after{content:"";position:absolute;left:0;top:27px;height:1px;width:0;background:var(--l);transition:width 1.8s var(--ease)}
+.fluxo.dentro::after{width:100%}
+.etapa{position:relative;padding-right:24px}
+.etapa .bola{width:56px;height:56px;border-radius:50%;background:var(--p);border:1px solid rgba(245,243,238,.25);display:grid;place-items:center;font:400 22px var(--serif);color:var(--l);position:relative;z-index:1;transition:background .5s,color .5s,border-color .5s}
+.fluxo.dentro .etapa .bola{background:var(--l);color:var(--p);border-color:var(--l)}
+.fluxo.dentro .etapa:nth-child(2) .bola{transition-delay:.45s}.fluxo.dentro .etapa:nth-child(3) .bola{transition-delay:.9s}.fluxo.dentro .etapa:nth-child(4) .bola{transition-delay:1.35s}
+.etapa h3{font:400 26px/1.1 var(--serif);margin:22px 0 6px}
+.etapa p{margin:0;color:rgba(245,243,238,.7);font-size:15px}
+.recursos{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(245,243,238,.12);border:1px solid rgba(245,243,238,.12);border-radius:20px;overflow:hidden}
+.recurso{background:var(--p);padding:30px 28px;transition:background .3s}
+.recurso:hover{background:var(--p2)}
+.recurso svg{width:26px;height:26px;stroke:var(--l);fill:none;stroke-width:1.6;margin-bottom:18px}
+.recurso h4{margin:0 0 6px;font-weight:600;font-size:16px}
+.recurso p{margin:0;color:rgba(245,243,238,.68);font-size:14.5px}
+
+/* para quem */
+.nichos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nicho{border-top:2px solid var(--p);padding-top:20px}
+.nicho h3{font:400 28px var(--serif);margin:0 0 6px}
+.nicho p{margin:0;color:var(--t2);font-size:15px}
+
+/* como foi feito */
+.feito{background:#EAE6DC}
+.feito-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.decisoes{display:grid;gap:14px}
+.decisao{background:var(--m);border-radius:16px;padding:22px 24px;border:1px solid var(--li)}
+.decisao h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.decisao p{margin:0;color:var(--t2);font-size:15px}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.numero{background:var(--p);color:var(--m);border-radius:16px;padding:22px}
+.numero b{display:block;font:400 54px/1 var(--serif);color:var(--l)}
+.numero small{font-size:13.5px;color:rgba(245,243,238,.72)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(15,47,46,.2);background:var(--m)}
+.galeria{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:56px;align-items:end}
+.galeria figure{margin:0}
+.galeria img{border-radius:14px;box-shadow:0 30px 60px -36px rgba(15,47,46,.6);border:1px solid var(--li)}
+.galeria figcaption{font-size:13px;color:var(--t3);margin-top:10px}
+.galeria .celular img{max-width:300px;margin-left:auto;border-radius:28px}
+
+/* fim */
+.cta{background:var(--p);color:var(--m);text-align:center;position:relative;overflow:hidden}
+.cta h2{font:400 clamp(40px,6vw,80px)/1 var(--serif);margin:0 auto;max-width:16ch}
+.cta h2 em{color:var(--l)}
+.cta p{color:rgba(245,243,238,.75);max-width:52ch;margin:20px auto 36px}
+.botoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.botao{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.botao.lima{background:var(--l);color:var(--p)}.botao.lima:hover{transform:translateY(-2px);background:#d6ec86}
+.botao.linha{border:1px solid rgba(245,243,238,.3);color:var(--m)}.botao.linha:hover{background:rgba(245,243,238,.06)}
+.botao svg{width:16px;height:16px;transition:transform .2s}.botao:hover svg{transform:translateX(3px)}
+.nota{font-size:13px;color:rgba(245,243,238,.5);margin-top:40px}
+footer{background:var(--p);color:rgba(245,243,238,.6);border-top:1px solid rgba(245,243,238,.1);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;padding-bottom:28px;flex-wrap:wrap}
+footer img{height:28px}
+
+/* animação de entrada */
+.surge{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.surge.dentro{opacity:1;transform:none}
+.hero .linha-titulo{display:block;overflow:hidden}
+.hero .linha-titulo>span{display:inline-block;transform:translateY(105%);animation:subir 1s var(--ease) forwards}
+.hero .linha-titulo:nth-child(2)>span{animation-delay:.12s}.hero .linha-titulo:nth-child(3)>span{animation-delay:.24s}
+@keyframes subir{to{transform:none}}
+@keyframes flutuar{to{transform:translate(-80px,60px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.surge{opacity:1;transform:none}.hero .linha-titulo>span{transform:none}.janela{transform:none}.fluxo::after{width:100%}}
+
+@media (max-width:960px){
+  .sec-cabeca{grid-template-columns:1fr;gap:16px}.corpo{margin-left:0}
+  .dores,.recursos{grid-template-columns:1fr 1fr}.nichos{grid-template-columns:1fr 1fr}
+  .feito-grade,.galeria{grid-template-columns:1fr}.ficha{grid-template-columns:1fr 1fr}
+  .topo nav{display:none}
+}
+@media (max-width:620px){
+  .dores,.recursos,.nichos{grid-template-columns:1fr}
+  .fluxo{grid-template-columns:1fr;gap:28px}.fluxo::before,.fluxo::after{display:none}
+  .etapa{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}.etapa h3{margin-top:4px}
+  .galeria .celular img{margin:0 auto}
+}
+</style>
+</head>
+<body>
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Alano Veiros"><img src="logo-av-negativo.svg" alt="Alano Veiros"></a>
+    <nav><a href="#problema">Problema</a><a href="#solucao">Solução</a><a href="#feito">Como foi feito</a><a href="./">Demo ao vivo</a></nav>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="ziguezague" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <p class="rotulo">Case · Automação de atendimento</p>
+    <h1><span class="linha-titulo"><span>Recepção</span></span><span class="linha-titulo"><span><em>Digital</em></span></span></h1>
+    <p class="sub surge">Do formulário do site ao horário confirmado, sem ninguém digitar nada. Uma recepção que responde em segundos, qualifica, agenda e lembra, pelo WhatsApp oficial.</p>
+    <div class="ficha surge">
+      <div><small>Tipo</small><span>Projeto autoral</span></div>
+      <div><small>Para</small><span>Clínicas e escritórios</span></div>
+      <div><small>Meu papel</small><span>Estratégia, design e código</span></div>
+      <div><small>Ano</small><span>2026</span></div>
+    </div>
+    <div class="palco">
+      <div class="janela" id="janela">
+        <div class="janela-barra"><i></i><i></i><i></i><span>crazyykalix.github.io/recepcao-digital</span></div>
+        <video src="demo.mp4" poster="img/demo-desktop.png" autoplay muted loop playsinline preload="metadata" aria-label="Demonstração: formulário, painel da equipe e WhatsApp"></video>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="problema">
+  <div class="wrap">
+    <div class="sec-cabeca surge">
+      <div class="sec-num">01 · O problema</div>
+      <div>
+        <h2>O lead chega quando a recepção <em>está ocupada</em>.</h2>
+        <p>Em clínicas e escritórios pequenos, quem preenche o formulário do site espera horas por uma resposta. Nesse tempo, ele esquece ou marca com o concorrente. E quem agenda, às vezes falta, porque ninguém lembrou.</p>
+      </div>
+    </div>
+    <div class="corpo dores">
+      <article class="dor surge"><div class="marcador"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Demora</b><p>A primeira resposta sai depois de horas, quando o interesse já esfriou.</p></article>
+      <article class="dor surge" style="transition-delay:.08s"><div class="marcador"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div><b>Sem prioridade</b><p>A equipe trata igual quem está com dor e quem só está pesquisando preço.</p></article>
+      <article class="dor surge" style="transition-delay:.16s"><div class="marcador"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M10 15l4 0"/></svg></div><b>Faltas e silêncio</b><p>Sem lembrete, sem follow-up e sem pedido de avaliação depois do atendimento.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="solucao" id="solucao">
+  <div class="wrap">
+    <div class="sec-cabeca surge">
+      <div class="sec-num">02 · A solução</div>
+      <div>
+        <h2>Uma recepção que <em>nunca está ocupada</em>.</h2>
+        <p>O lead preenche o formulário e, em segundos, recebe no WhatsApp três horários livres. A equipe só entra onde precisa de gente: o lead quente, a negociação, o atendimento.</p>
+      </div>
+    </div>
+    <div class="fluxo" id="fluxo">
+      <div class="etapa"><div class="bola">1</div><div><h3>Captura</h3><p>Formulário no site, com consentimento LGPD.</p></div></div>
+      <div class="etapa"><div class="bola">2</div><div><h3>Qualifica</h3><p>Nota de 0 a 100, com o motivo de cada ponto.</p></div></div>
+      <div class="etapa"><div class="bola">3</div><div><h3>Agenda</h3><p>Três horários livres em segundos e convite de calendário.</p></div></div>
+      <div class="etapa"><div class="bola">4</div><div><h3>Acompanha</h3><p>Lembretes, follow-up e pós-atendimento.</p></div></div>
+    </div>
+    <div class="recursos">
+      <div class="recurso surge"><svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 1-8z"/></svg><h4>Alerta de lead quente</h4><p>Quem está com pressa ou com dor vai direto para o WhatsApp da equipe, com o resumo.</p></div>
+      <div class="recurso surge" style="transition-delay:.06s"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><h4>Lembretes 24h e 2h</h4><p>Nada sai de madrugada nem no domingo. O lembrete é adiantado, nunca atrasado.</p></div>
+      <div class="recurso surge" style="transition-delay:.12s"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><h4>Follow-up que se cancela</h4><p>Se o lead agendar, as mensagens de follow-up param sozinhas.</p></div>
+      <div class="recurso surge"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><h4>Avaliação no Google</h4><p>Depois do atendimento, o pedido de avaliação sai no momento certo.</p></div>
+      <div class="recurso surge" style="transition-delay:.06s"><svg viewBox="0 0 24 24"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg><h4>Resgate de falta</h4><p>Faltou ou cancelou? Recebe novos horários para remarcar.</p></div>
+      <div class="recurso surge" style="transition-delay:.12s"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h4>LGPD e SAIR</h4><p>Consentimento registrado e descadastro imediato quando a pessoa responde SAIR.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="wrap">
+    <div class="sec-cabeca surge">
+      <div class="sec-num">03 · Para quem é</div>
+      <div><h2>Negócios que vivem de <em>agenda</em>.</h2><p>Cada empresa tem seus serviços, horários, regras de prioridade e jeito de falar. Tudo isso fica num único arquivo de configuração.</p></div>
+    </div>
+    <div class="corpo nichos">
+      <div class="nicho surge"><h3>Clínicas</h3><p>Odontologia, estética, fisioterapia. Prioriza quem está com dor e confirma consultas.</p></div>
+      <div class="nicho surge" style="transition-delay:.06s"><h3>Advocacia</h3><p>Prioriza quem tem prazo correndo e marca a conversa inicial.</p></div>
+      <div class="nicho surge" style="transition-delay:.12s"><h3>Contabilidade</h3><p>Abertura de empresa, troca de contador, imposto de renda.</p></div>
+      <div class="nicho surge" style="transition-delay:.18s"><h3>Estética</h3><p>Procedimentos com retorno, lembretes e pós-atendimento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="feito" id="feito">
+  <div class="wrap">
+    <div class="sec-cabeca surge">
+      <div class="sec-num">04 · Como foi feito</div>
+      <div><h2>Simples de instalar, <em>seguro</em> por padrão.</h2><p>Pensado para rodar em qualquer hospedagem e ser adaptado a um cliente novo em minutos, sem custo de ferramentas.</p></div>
+    </div>
+    <div class="corpo feito-grade">
+      <div class="decisoes">
+        <div class="decisao surge"><h4>WhatsApp oficial da Meta</h4><p>Envio pela API oficial, com mensagens aprovadas. Nada de automação de WhatsApp Web, que bane números.</p></div>
+        <div class="decisao surge"><h4>Um arquivo por cliente</h4><p>Serviços, expediente, regras de prioridade e textos das mensagens. O sistema avisa qualquer erro antes de subir.</p></div>
+        <div class="decisao surge"><h4>Regras antes de IA</h4><p>A nota é previsível e explicável. A IA (opcional e gratuita) só resume o pedido. Se ela falhar, tudo continua funcionando.</p></div>
+        <div class="decisao surge"><h4>Widget para qualquer site</h4><p>Duas linhas de código colocam o formulário no site do cliente, com as cores dele.</p></div>
+      </div>
+      <div>
+        <div class="numeros">
+          <div class="numero surge"><b data-conta="30">0</b><small>testes automáticos</small></div>
+          <div class="numero surge"><b data-conta="0">0</b><small>dependências para instalar</small></div>
+          <div class="numero surge"><b data-conta="3">0</b><small>nichos configurados de exemplo</small></div>
+          <div class="numero surge"><b data-conta="10">0</b><small>tipos de mensagem automática</small></div>
+        </div>
+        <div class="chips surge"><span>Node.js</span><span>JavaScript puro</span><span>WhatsApp Cloud API</span><span>Gemini (opcional)</span><span>GitHub Pages</span><span>LGPD</span></div>
+      </div>
+    </div>
+    <div class="galeria">
+      <figure class="surge"><img src="img/demo-desktop.png" alt="Painel com leads pontuados, fila de mensagens e conversa no WhatsApp" loading="lazy"><figcaption>Painel da equipe: leads com nota e motivo, fila de mensagens e a conversa no WhatsApp.</figcaption></figure>
+      <figure class="surge celular"><img src="img/demo-mobile.png" alt="Demonstração no celular" loading="lazy"><figcaption style="text-align:right">Responsivo, do celular ao desktop.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="surge">Experimente como se fosse <em>um paciente</em>.</h2>
+    <p class="surge">A demonstração roda no navegador, com empresas fictícias. Preencha o formulário, escolha um horário e avance o relógio para ver os lembretes saírem.</p>
+    <div class="botoes surge">
+      <a class="botao lima" href="./">Abrir a demo ao vivo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="botao linha" href="https://github.com/crazyykalix/recepcao-digital">Ver o código no GitHub</a>
+    </div>
+    <p class="nota">Projeto autoral de demonstração. Empresas, nomes e telefones são fictícios.</p>
+  </div>
+</section>
+<footer><div class="wrap"><img src="logo-av-negativo.svg" alt="Alano Veiros"><span>Estratégia e Soluções Digitais</span></div></footer>
+
+<script>
+const topo = document.getElementById('topo');
+addEventListener('scroll', () => topo.classList.toggle('solido', scrollY > 40), { passive: true });
+const io = new IntersectionObserver((itens) => {
+  for (const i of itens) {
+    if (!i.isIntersecting) continue;
+    i.target.classList.add('dentro');
+    const n = i.target.querySelector('[data-conta]');
+    if (n) contar(n);
+    io.unobserve(i.target);
+  }
+}, { threshold: .18 });
+document.querySelectorAll('.surge, #janela, #fluxo').forEach((el) => io.observe(el));
+function contar(el) {
+  const alvo = Number(el.dataset.conta), ini = performance.now();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !alvo) { el.textContent = alvo; return; }
+  const passo = (t) => { const p = Math.min(1, (t - ini) / 1200); el.textContent = Math.round(alvo * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}
+</script>
+</body>
+</html>
