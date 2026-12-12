@@ -154,6 +154,8 @@ O widget usa Shadow DOM: herda as cores do cliente e não quebra o CSS do site.
 
 ## Modo real (API oficial do WhatsApp)
 
+> Para o cliente final: [**guia em português simples**](https://crazyykalix.github.io/recepcao-digital/guia-whatsapp.html) ([PDF](docs/guia-whatsapp.pdf)) com os 8 passos do lado dele (número, portfólio da Meta, verificação, cartão e aprovação dos textos).
+
 O envio real usa **somente a [Cloud API oficial da Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages)**.
 Nada de automação de WhatsApp Web, que bane números.
 
